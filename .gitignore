@@ -1,0 +1,7 @@
+# .gitignore
+venv/
+__pycache__/
+dbt_transform/logs/
+dbt_transform/target/
+dbt_transform/dbt_packages/
+.env

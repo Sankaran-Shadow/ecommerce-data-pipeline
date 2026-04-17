@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: ecom_raw
+    database: ecom_db
+    schema: raw
+    tables:
+      - name: raw_users
+        columns:
+          - name: user_id
+            tests:
+              - unique
+              - not_null
+      - name: raw_products
+        columns:
+          - name: product_id
+            tests:
+              - unique
+              - not_null
+      - name: raw_events
