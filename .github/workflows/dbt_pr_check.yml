@@ -1,0 +1,37 @@
+name: dbt Data Quality Checks
+
+# This triggers the action whenever a Pull Request is opened against the main branch
+on:
+  pull_request:
+    branches:
+      - main
+
+env:
+  SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+  SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+  SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+
+jobs:
+  dbt-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+
+      - name: Install dbt
+        run: |
+          pip install dbt-snowflake
+          dbt --version
+
+      - name: Run dbt deps
+        run: cd dbt_transform && dbt deps
+
+      # We tell dbt to use the profile file in the local directory and target the 'ci' environment
+      - name: Run dbt tests
+        run: cd dbt_transform && dbt test --target ci --profiles-dir .

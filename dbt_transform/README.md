@@ -1,4 +1,4 @@
-Welcome to your new dbt project!
+Welcome to your new E-commerce Data Pipeline project!
 
 ### Using the starter project
 
