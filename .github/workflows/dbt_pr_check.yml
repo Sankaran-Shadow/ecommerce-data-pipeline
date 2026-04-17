@@ -34,4 +34,4 @@ jobs:
 
       # We tell dbt to use the profile file in the local directory and target the 'ci' environment
       - name: Run dbt tests
-        run: cd dbt_transform && dbt test --target ci --profiles-dir .
+        run: cd dbt_transform && dbt test --target ci --profiles-dir ci
