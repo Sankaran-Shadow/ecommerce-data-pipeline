@@ -5,3 +5,4 @@ dbt_transform/logs/
 dbt_transform/target/
 dbt_transform/dbt_packages/
 .env
+dbt_transform/profiles.yml
