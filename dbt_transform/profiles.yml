@@ -3,9 +3,9 @@ ecommerce_data_pipeline:
   outputs:
     dev:
       type: snowflake
-      account: "sc96082.ap-southeast-1"
-      user: "sankaran"
-      password: "Justinbruce1994"
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
       role: sysadmin
       database: ecom_db
       warehouse: ecom_wh
